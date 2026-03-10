@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login and Sign Up</title>
+  <!-- Ajouter Font Awesome pour les icônes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* Réinitialisation des styles de base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Corps de la page avec un fond dégradé personnalisé */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #dadaa0, #deba84); /* Dégradé beige/marron */
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Icône de flèche de retour */
+    .back-arrow {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 35px;
+      color:  #55191e; /* Couleur rouge/marron */
+      cursor: pointer;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .back-arrow:hover {
+      color: #333;
+      transform: translateX(-5px);
+    }
+
+    /* Conteneur de formulaire */
+    .form-container {
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 450px;
+      padding: 30px;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    h2 {
+  font-size: 32px;
+  text-align: center;
+  color: #55191e;
+  margin-bottom: 25px;
+  font-weight: 600;
+  text-transform: uppercase;  /* Majuscules pour un effet plus moderne */
+  letter-spacing: 1px;  /* Espacement des lettres pour plus de lisibilité */
+  transition: color 0.3s ease, transform 0.3s ease;  /* Effet de transition fluide */
+}
+
+h2:hover {
+  color: #deba84;  /* Changer la couleur en rouge foncé au survol */
+  transform: scale(1.05);  /* Agrandir légèrement le titre au survol */
+}
+
+
+    /* Styles pour les labels et les champs de saisie */
+    .form-container label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .form-container input {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    /* Effet au focus sur les champs */
+    .form-container input:focus {
+      border-color: #b65454; /* Rouge foncé */
+      box-shadow: 0 0 8px rgba(182, 84, 84, 0.5);
+    }
+/* Bouton de soumission */
+button {
+  width: 100%;
+  padding: 14px;
+  background-color: #943d3d; /* Rouge foncé */
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Changement de couleur et effet de survol */
+button:hover {
+  background-color: #6a1f1f; /* Rouge plus foncé au survol */
+  transform: translateY(-3px); /* Légère élévation du bouton */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Ombre portée au survol */
+}
+
+/* Effet au clic */
+button:active {
+  transform: translateY(1px); /* Réduction de l'élévation au clic */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Ombre plus légère au clic */
+}
+
+/* Animation de l'icône dans le bouton */
+button i {
+  margin-right: 10px;
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+/* Si le bouton contient une icône, la déplacer légèrement vers la gauche au survol */
+button:hover i {
+  transform: translateX(-5px); /* Déplacer l'icône légèrement vers la gauche */
+}
+
+/* Bouton pour changer entre login et signup */
+.switch-link a {
+  color: #8a3535; /* Rouge doux */
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-block;
+  margin-top: 10px;
+  transition: color 0.3s ease;
+}
+
+.switch-link a:hover {
+  color: #943d3d; /* Rouge foncé au survol */
+  text-decoration: underline;
+}
+
+    /* Animation pour faire apparaître le formulaire */
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive pour petits écrans */
+    @media (max-width: 480px) {
+      .form-container {
+        padding: 20px;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+
+      .form-container input, .form-container button {
+        font-size: 14px;
+      }
+    }
+
+    /* Icône de visibilité pour le mot de passe */
+    .password-toggle {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #943d3d;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Icône de flèche de retour -->
+  <a href="index.html" class="back-arrow">
+    <i class="fa-solid fa-arrow-circle-left"></i>
+  </a>
+
+  <!-- Formulaire de Connexion -->
+  <div class="form-container" id="login-form-container">
+    <h2>Login</h2>
+    <form id="login-form">
+      <label for="login-email">Email</label>
+      <input type="email" id="login-email" name="email" required placeholder="Enter your email">
+
+      <label for="login-password">Password</label>
+      <div style="position: relative;">
+        <input type="password" id="login-password" name="password" required placeholder="Enter your password">
+        <i class="fa-solid fa-eye password-toggle" id="toggle-login-password" onclick="togglePassword('login-password', 'toggle-login-password')"></i>
+      </div>
+
+      <button type="button" onclick="validateLogin()">Login</button>
+    </form>
+
+    <div class="switch-link">
+      <p>Don't have an account? <a href="javascript:void(0);" onclick="showSignupForm()">Sign up here</a></p>
+    </div>
+  </div>
+
+  <!-- Formulaire d'inscription -->
+  <div class="form-container" id="signup-form-container" style="display: none;">
+    <h2>Sign Up</h2>
+    <form id="signup-form">
+      <label for="signup-name">First Name</label>
+      <input type="text" id="signup-name" name="name" required placeholder="Enter your first name">
+
+      <label for="signup-lastname">Last Name</label>
+      <input type="text" id="signup-lastname" name="lastname" required placeholder="Enter your last name">
+
+      <label for="signup-email">Email</label>
+      <input type="email" id="signup-email" name="email" required placeholder="Enter your email">
+
+      <label for="signup-password">Password</label>
+      <div style="position: relative;">
+        <input type="password" id="signup-password" name="password" required placeholder="Enter your password">
+        <i class="fa-solid fa-eye password-toggle" id="toggle-signup-password" onclick="togglePassword('signup-password', 'toggle-signup-password')"></i>
+      </div>
+
+      <label for="signup-confirm-password">Confirm Password</label>
+      <div style="position: relative;">
+        <input type="password" id="signup-confirm-password" name="confirm-password" required placeholder="Confirm your password">
+        <i class="fa-solid fa-eye password-toggle" id="toggle-signup-confirm-password" onclick="togglePassword('signup-confirm-password', 'toggle-signup-confirm-password')"></i>
+      </div>
+
+      <button type="button" onclick="validateSignup()">Sign Up</button>
+    </form>
+
+    <div class="switch-link">
+      <p>Already have an account? <a href="javascript:void(0);" onclick="showLoginForm()">Login here</a></p>
+    </div>
+  </div>
+
+  <script>
+     // Fonction pour afficher/masquer le mot de passe 
+     function togglePassword(passwordId, iconId) {
+      const passwordField = document.getElementById(passwordId);//(selectionne element html avec leur id)
+      const icon = document.getElementById(iconId);//(id de eye si elle est ouverte ou fermee)
+
+      // Si le mot de passe est actuellement masqué, on le rend visible
+      if (passwordField.type === "password") {
+        passwordField.type = "text"; // Rendre le mot de passe visible
+        icon.classList.remove("fa-eye-slash"); // Retirer l'icône œil barré
+        icon.classList.add("fa-eye"); // Ajouter l'icône œil ouvert
+      } else {
+        passwordField.type = "password"; // Rendre le mot de passe masqué
+        icon.classList.remove("fa-eye"); // Retirer l'icône œil ouvert
+        icon.classList.add("fa-eye-slash"); // Ajouter l'icône œil barré
+      }
+    }
+    // Afficher le formulaire d'inscription et cacher celui de connexion
+    function showSignupForm() {
+      document.getElementById("login-form-container").style.display = "none";
+      document.getElementById("signup-form-container").style.display = "block";
+    }
+
+    // Afficher le formulaire de connexion et cacher celui d'inscription
+    function showLoginForm() {
+      document.getElementById("signup-form-container").style.display = "none";
+      document.getElementById("login-form-container").style.display = "block";
+    }
+
+    // Fonction de validation de l'email
+    function validateEmail(email) {
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      return emailPattern.test(email);
+    }
+
+    // Validation du formulaire de connexion
+    function validateLogin() {
+      const email = document.getElementById("login-email").value;// Récupère la valeur du champ de texte
+      const password = document.getElementById("login-password").value;
+
+      if (!email || !password) {
+        alert("Please enter both email and password.");
+        return;
+      }
+
+      if (!validateEmail(email)) {
+        alert("Please enter a valid email address.");
+        return;
+      }
+
+      alert("Login successful! Email: " + email);
+    }
+
+    // Fonction de validation du formulaire d'inscription
+function validateSignup() {
+  // Récupérer les valeurs des champs du formulaire d'inscription
+  const firstName = document.getElementById("signup-name").value;  // Prénom
+  const lastName = document.getElementById("signup-lastname").value; // Nom
+  const email = document.getElementById("signup-email").value; // Email
+  const password = document.getElementById("signup-password").value; // Mot de passe
+  const confirmPassword = document.getElementById("signup-confirm-password").value; // Confirmation du mot de passe
+
+  // Vérification que tous les champs sont remplis
+  if (!firstName || !lastName || !email || !password || !confirmPassword) {
+    // Si un des champs est vide, afficher un message d'alerte
+    alert("Please fill in all the fields.");
+    return; // Quitter la fonction si des champs sont manquants
+  }
+
+  // Vérification que le mot de passe et la confirmation du mot de passe correspondent
+  if (password !== confirmPassword) {
+    // Si les mots de passe ne correspondent pas, afficher un message d'alerte
+    alert("Passwords do not match. Please try again.");
+    return; // Quitter la fonction si les mots de passe ne correspondent pas
+  }
+
+  // Vérification que l'email est valide
+  if (!validateEmail(email)) {
+    // Si l'email n'est pas valide, afficher un message d'alerte
+    alert("Please enter a valid email address.");
+    return; // Quitter la fonction si l'email est invalide
+  }
+
+  // Si toutes les validations sont passées, afficher un message de succès
+  alert("Sign up successful! Welcome, " + firstName + " " + lastName + ". You can now log in with your email: " + email);
+
+  // Réinitialiser le formulaire après l'inscription réussie
+  document.getElementById("signup-form").reset();
+
+  // Afficher le formulaire de connexion après l'inscription
+  showLoginForm();
+}
+
+  </script>
+
+</body>
+</html>

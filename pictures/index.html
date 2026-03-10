@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <title>Sweet Candle</title>
+  </head>
+  <body>
+    <header class="header">
+      <!-- Logo -->
+      <a href="#" class="logo">
+        <img src="c:/Users/lenovo/Desktop/exp/pictures/logo.jpg" alt="Logo" />
+      </a>
+
+      <!-- Menu de navigation -->
+      <nav class="navbar">
+        <a href="#Home">Home</a>
+        <a href="#About Us">About Us</a>
+        <!-- Menu déroulant pour "Our Candles" -->
+      <div class="dropdown">
+        <a href="#Our Candles" onclick="toggleDropdown('candlesDropdown')"><i class="fas fa-candle-holder"></i> Our Candles</a>
+      <ul id="candlesDropdown" class="dropdown-menu">
+        <li><a href="#BestSellers">BestSellers</a></li>
+        <li><a href="#Gift ideas">Gift ideas</a></li>
+        <li><a href="#Home Deco">Home Deco</a></li>
+        
+      </ul>
+      </div>
+        
+        <a href="#Contact">Contact</a>
+        
+      </nav>
+
+      <!-- Conteneur des icônes et barre de recherche -->
+      <div class="icons">
+        <!-- Barre de recherche placée avant les icônes -->
+        <div class="search-form">
+          <input type="search" name="search" id="search-box" placeholder="Search here...">
+          
+        </div>
+         <div class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+        <div class="cart-icon" >
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span id="cart-count" class="cart-count">0</span> <!-- Compteur du nombre d'articles -->
+          
+        </div>
+        
+        <div class="user-icon" onclick="window.location.href='login.html'">
+           <i class="fa-solid fa-user"></i>
+        </div>
+        
+      </div>
+
+    </header>
+  
+
+    <!-- Contenu principal de la page d'accueil -->
+    <main>
+      <!-- Section de bienvenue avec image et texte -->
+      <section id ="Home" class="welcome-section">
+        <div class="image-container">
+          <img src="c:/Users/lenovo/Desktop/exp/pictures/img1.jpeg" alt="Welcome to Sweet Candle" class="welcome-img">
+          <div class="text-overlay">
+            <h1>Welcome to Sweet Candle!</h1>
+            <p>Explore our delightful collection of candles, each handpicked with care and quality.</p>
+          </div>
+        </div>
+      </section>
+      <!-- About Us Section -->
+  <section id="About Us" class="about-us">
+    <div class="about-us-content">
+      <div class="about-us-img">
+        <img src="c:\Users\lenovo\Desktop\exp\pictures\img35.jpg" alt="About Us Image" class="about-us-image">
+      </div>
+      <div class="about-us-text">
+        <h2>About Us</h2>
+        <p>At Sweet Candle, we specialize in crafting premium, hand-poured candles that add a touch of elegance and warmth to any space. Our passion for creating beautiful, high-quality candles is reflected in every product we make. We are dedicated to providing an exceptional experience with every candle we sell.</p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Our Candles Section -->
+  <section id="Our Candles" class="our-candles">
+    <section id="BestSellers" class="best-sellers"></section>
+    <h2>Bestsellers</h2>
+    <div class="slider-container">
+      <button class="slider-btn prev-btn">&#10094;</button>
+      <div class="candles-slider">
+        <!-- Product 1 -->
+        <div class="candle-card">
+          <img src="c:/Users/lenovo/Desktop/exp/pictures/img2.jpg" alt="Candle 1" class="candle-img">
+          <h3>Milk+Honey</h3>
+          <p>releases a comforting sweetness</p>
+          <p class="price">30dt</p> <!-- Ajoutez le prix ici -->
+          <button class="add-to-cart"data-product-id="1" ><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+        </div>
+        <style>
+          
+      </style>
+        <!-- Product 2 -->
+        <div class="candle-card">
+          <img src="c:/Users/lenovo/Desktop/exp/pictures/img7.jpg" alt="Candle 2" class="candle-img">
+          <h3>Honey</h3>
+          <p>offers a warm, sweet, and inviting scent</p>
+          <p class="price">20dt</p> <!-- Le prix sera affiché en gras ici -->
+          <button class="add-to-cart"data-product-id="2"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+        </div>
+        
+        <!-- Product 3 -->
+        <div class="candle-card">
+          <img src="c:/Users/lenovo/Desktop/exp/pictures/img6.jpg" alt="Candle 3" class="candle-img">
+          <h3>Citrus</h3>
+          <p>features a fresh, vibrant scent</p>
+          <p class="price">25dt</p> <!-- Le prix sera affiché en gras ici -->
+          <button class="add-to-cart"data-product-id="3"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+          
+        </div>
+        <!-- Add more products similarly... -->
+         <!-- Product 4-->
+        <div class="candle-card">
+          <img src="c:\Users\lenovo\Desktop\exp\pictures\img4.jpg" alt="Candle 2" class="candle-img">
+          <h3>Oud</h3>
+          <p>offers a rich, smoky fragrance with deep</p>
+          <p class="price">25dt</p> <!-- Le prix sera affiché en gras ici -->
+          <button class="add-to-cart"data-product-id="4"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+        </div>
+          <!-- Product 5-->
+          <div class="candle-card">
+            <img src="c:\Users\lenovo\Desktop\exp\pictures\img37.jpg" alt="Candle 2" class="candle-img">
+            <h3>Cinnamon</h3>
+            <p> fills the air with a warm, spicy aroma </p>
+            <p class="price">15dt</p> <!-- Le prix sera affiché en gras ici -->
+            <button class="add-to-cart"data-product-id="5"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+          </div>
+          <!-- Product 6-->
+          <div class="candle-card">
+            <img src="c:\Users\lenovo\Desktop\exp\pictures\img16.jpg" alt="Candle 2" class="candle-img">
+            <h3>Muse</h3>
+            <p class="price">35dt</p> <!-- Le prix sera affiché en gras ici -->
+            <p>often blending floral, fruity, or woody notes</p>
+            <button class="add-to-cart"data-product-id="6"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+          </div>
+          <!-- Product 7-->
+          <div class="candle-card">
+            <img src="c:\Users\lenovo\Desktop\exp\pictures\img17.jpg" alt="Candle 2" class="candle-img">
+            <h3>Lavande</h3>
+            <p>offers a calming, soothing fragrance</p>
+            <p class="price">30dt</p> <!-- Le prix sera affiché en gras ici -->
+            <style>.price {
+              font-size: 1.2em; /* Increase the font size */
+              font-weight: bold; /* Make the price bold */
+              color: #d32f2fea; /* Use a red color for the price */
+              margin-top: 10px; /* Add some space above the price */
+            }</style>
+           
+            <button class="add-to-cart"data-product-id="7"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+          </div>
+          <!-- Product 8-->
+          <div class="candle-card">
+            <img src="c:\Users\lenovo\Desktop\exp\pictures\img25.jpg" alt="Candle 2" class="candle-img">
+            <h3>Spiced Orange</h3>
+            <p> creating a cozy, festive atmosphere</p>
+            <p class="price">25dt</p> <!-- Le prix sera affiché en gras ici -->
+            <button class="add-to-cart"data-product-id="8"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+          </div>
+          <!-- Product 9-->
+          <div class="candle-card">
+            <img src="c:\Users\lenovo\Desktop\exp\pictures\img21.jpg" alt="Candle 2" class="candle-img">
+            <h3>SWinter's Eve</h3>
+            <p>captures the crisp, cool scent of winter air</p>
+            <p class="price">28dt</p> <!-- Le prix sera affiché en gras ici -->
+            <button class="add-to-cart"data-product-id="9"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+          </div>
+          <!-- Product 10-->
+          <div class="candle-card">
+            <img src="c:\Users\lenovo\Desktop\exp\pictures\img8.jpg" alt="Candle 2" class="candle-img">
+            <h3>Rosé</h3>
+            <p> features a delicate, fruity floral fragrance</p>
+            <p class="price">30dt</p> <!-- Le prix sera affiché en gras ici -->
+            <button class="add-to-cart"data-product-id="10"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+          </div>
+        
+      </div>
+      <button class="slider-btn next-btn">&#10095;</button>
+    </div>
+    
+  <!-- New Gift Ideas Section -->
+<section id="Gift ideas" class="gift-ideas">
+  <h2>Gift Ideas</h2>
+  <div class="slider-container">
+    <!-- Bouton Précédent -->
+    <button class="slider-btn prev-btn">&#10094;</button>
+    
+    <div class="candles-slider">
+      <!-- Produit 1 -->
+      <div class="candle-card">
+        <img src="c:/Users/lenovo/Desktop/exp/pictures/img32.jpg" alt="Candle 4" class="candle-img">
+        <h3>Eternal Elegance</h3>
+        <p>Perfect gift for any occasion.</p>
+        <p class="price">50dt</p> <!-- Le prix sera affiché en gras ici -->
+        <button class="add-to-cart" data-product-id="1"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+      </div>
+
+      <!-- Produit 2 -->
+      <div class="candle-card">
+        <img src="c:/Users/lenovo/Desktop/exp/pictures/img34.jpg" alt="Candle 5" class="candle-img">
+        <h3>Forever Yours</h3>
+        <p>A luxurious gift for loved ones.</p>
+        <p class="price">25dt</p> <!-- Le prix sera affiché en gras ici -->
+        <button class="add-to-cart" data-product-id="2"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+      </div>
+
+      <!-- Produit 3 -->
+      <div class="candle-card">
+        <img src="c:/Users/lenovo/Desktop/exp/pictures/img30.jpg" alt="Candle 6" class="candle-img">
+        <h3>Cozy Clove</h3>
+        <p>A festive gift idea.</p>
+        <p class="price">35dt</p> <!-- Le prix sera affiché en gras ici -->
+        <button class="add-to-cart" data-product-id="3"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+      </div>
+
+      <!-- Produit 4 -->
+      <div class="candle-card">
+        <img src="c:/Users/lenovo/Desktop/exp/pictures/img33.jpg" alt="Candle 7" class="candle-img">
+        <h3>Warm Wishes</h3>
+        <p>A soothing gift for relaxation.</p>
+        <p class="price">45dt</p> <!-- Le prix sera affiché en gras ici -->
+        <button class="add-to-cart" data-product-id="4"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+      </div>
+
+      <!-- Produit 5 -->
+      <div class="candle-card">
+        <img src="c:/Users/lenovo/Desktop/exp/pictures/img24.jpg" alt="Candle 8" class="candle-img">
+        <h3>Snowy Pine</h3>
+        <p>A sweet, comforting fragrance.</p>
+        <p class="price">30dt</p> <!-- Le prix sera affiché en gras ici -->
+        <button class="add-to-cart" data-product-id="5"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+      </div>
+
+      <!-- Produit 6 -->
+      <div class="candle-card">
+        <img src="c:\Users\lenovo\Desktop\exp\pictures\gift4.jpg" alt="Candle 9" class="candle-img">
+        <h3>Cinnamon Spice</h3>
+        <p>A perfect gift for the holiday season.</p>
+        <p class="price">35dt</p> <!-- Le prix sera affiché en gras ici -->
+        <button class="add-to-cart" data-product-id="6"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+      </div>
+    </div>
+    
+    <!-- Bouton Suivant -->
+    <button class="slider-btn next-btn">&#10095;</button>
+  </div>
+</section>
+
+<!-- New Home Deco Section -->
+<section id="Home Deco" class="home-deco">
+  <h2>Home Deco</h2>
+  <div class="slider-container">
+    <!-- Bouton Précédent -->
+    <button class="slider-btn prev-btn">&#10094;</button>
+    
+    <div class="candles-slider">
+      <!-- Product 1 -->
+      <div class="candle-card">
+        <img src="c:/Users/lenovo/Desktop/exp/pictures/img45.jpg" alt="Decor 1" class="candle-img">
+        <h3>Royal Bloom</h3>
+        <p>Perfect decor piece for any home.</p>
+        <p class="price">40dt</p> <!-- Le prix sera affiché en gras ici -->
+        <button class="add-to-cart" data-product-id="1"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="candle-card">
+        <img src="c:/Users/lenovo/Desktop/exp/pictures/img39.jpg" alt="Decor 2" class="candle-img">
+        <h3>Elegant Oatmeal</h3>
+        <p>Elegance for your living space.</p>
+        <p class="price">70dt</p> <!-- Le prix sera affiché en gras ici -->
+        <button class="add-to-cart" data-product-id="2"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="candle-card">
+        <img src="c:/Users/lenovo/Desktop/exp/pictures/img43.jpg" alt="Decor 3" class="candle-img">
+        <h3>Angel's Embrace</h3>
+        <p>Bring warmth and style to your home.</p>
+        <p class="price">50dt</p> <!-- Le prix sera affiché en gras ici -->
+        <button class="add-to-cart" data-product-id="3"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="candle-card">
+        <img src="c:/Users/lenovo/Desktop/exp/pictures/img41.jpg" alt="Decor 4" class="candle-img">
+        <h3>Champagne Glow</h3>
+        <p>Elegant addition to your home.</p>
+        <p class="price">65dt</p> <!-- Le prix sera affiché en gras ici -->
+        <button class="add-to-cart" data-product-id="4"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="candle-card">
+        <img src="c:\Users\lenovo\Desktop\exp\pictures\dec1.jpg" alt="Decor 5" class="candle-img">
+        <h3>Soft Glow</h3>
+        <p>Stylish home decor for modern spaces.</p>
+        <p class="price">40dt</p> <!-- Le prix sera affiché en gras ici -->
+        <button class="add-to-cart" data-product-id="5"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="candle-card">
+        <img src="c:\Users\lenovo\Desktop\exp\pictures\dec3.jpg" alt="Decor 6" class="candle-img">
+        <h3>Blush Blossom</h3>
+        <p>Decor that brings life to your home.</p>
+        <p class="price">55dt</p> <!-- Le prix sera affiché en gras ici -->
+        <button class="add-to-cart" data-product-id="6"><i class="fa-solid fa-cart-shopping"></i> Add to cart</button>
+      </div>
+    </div>
+    
+    
+    
+    
+    <!-- Bouton Suivant -->
+    <button class="slider-btn next-btn">&#10095;</button>
+  </div>
+</section>
+
+
+    </main>
+   
+    
+    <footer>
+      <div class="footer-container">
+        <section id="Contact" class="footer-section">
+          <h3>Contact Us</h3>
+          <p>Email: sweetcandle@gmail.com</p>
+          <p>Phone: 74528360</p>
+          <p>Adress:Rue 18 Janvier Sfax</p>
+        </section>
+        <div class="subscribe">
+          <h3>Subscribe Our Newsletter</h3>
+          <form>
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+        <div class="follow">
+          <h3>Follow Us</h3>
+          <div class="social-icons">
+            <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+           
+          </div>
+        </div>
+      </div>
+      
+    </footer>
+    
+    <script src="script.js"></script>
+  </body>
+</html>
